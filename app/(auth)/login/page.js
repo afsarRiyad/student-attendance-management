@@ -30,7 +30,7 @@ export default function LoginPage() {
 
           <form className="mt-6 space-y-4" onSubmit={(e) => { e.preventDefault(); setNotice(true); }}>
             <Label htmlFor="email">Email
-              <Input id="email" type="email" name="email" placeholder="you@creativeit.com" autoComplete="email" required />
+              <Input id="email" type="email" name="email" placeholder="you@edutrack.com" autoComplete="email" required />
             </Label>
             <Label htmlFor="password">Password
               <Input id="password" type="password" name="password" placeholder="••••••••" autoComplete="current-password" required />
@@ -40,7 +40,7 @@ export default function LoginPage() {
                 <Checkbox id="remember" name="remember" defaultChecked />
                 Remember me
               </label>
-              <Link href="/login" className="text-xs font-semibold text-success hover:underline">Forgot password?</Link>
+              <button type="button" onClick={() => setNotice(true)} className="text-xs font-semibold text-success hover:underline">Forgot password?</button>
             </div>
             <Button className="w-full"><LogIn />Sign in</Button>
             {notice && (

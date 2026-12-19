@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useRef, useState } from "react";
 import { initialBatches, initialStudents } from "@/lib/mock";
 const Ctx = createContext(null);
 export const useStore = () => useContext(Ctx);
@@ -7,7 +7,12 @@ export default function StoreProvider({ children }) {
   const [students, setStudents] = useState(initialStudents);
   const [batches, setBatches] = useState(initialBatches);
   const [toast, setToast] = useState("");
-  const notify = (m) => { setToast(m); setTimeout(() => setToast(""), 2400); };
+  const toastTimer = useRef(null);
+  const notify = (m) => {
+    setToast(m);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(""), 2400);
+  };
   const saveStudent = (s) => {
     setStudents((p) => s._id ? p.map((x) => (x._id === s._id ? s : x)) : [{ ...s, _id: "s" + Date.now() }, ...p]);
     notify(s._id ? "Student updated" : "Student created");

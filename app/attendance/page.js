@@ -31,7 +31,10 @@ export default function Attendance() {
   const { students, batches, notify } = useStore();
   const [batchId, setBatchId] = useState(batches[0]?._id || "");
   const [classNo, setClassNo] = useState("1");
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(() => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  });
   const [marks, setMarks] = useState({}); // { studentId: { attendance, homeWork } }
   const batch = batches.find((b) => b._id === batchId);
   const rows = useMemo(() => students.filter((s) => s.batchName === batch?.batchName), [students, batch]);

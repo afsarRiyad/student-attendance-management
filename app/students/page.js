@@ -16,7 +16,7 @@ const columns = [
   { key: "email", label: "Email" },
   { key: "phone", label: "Phone" },
   { key: "batchName", label: "Batch" },
-  { key: "city", label: "City", get: (s) => s.address.city },
+  { key: "city", label: "City", get: (s) => s.address?.city || "" },
 ];
 
 const valueOf = (student, key) => {
@@ -32,7 +32,7 @@ export default function Students() {
 
   const list = useMemo(() => {
     const filtered = students.filter((s) =>
-      (s.fullName + s.studentId + s.email + s.batchName).toLowerCase().includes(q.toLowerCase())
+      (s.fullName + s.studentId + s.email + (s.batchName || "")).toLowerCase().includes(q.toLowerCase())
     );
     if (!sort.key) return filtered;
     return [...filtered].sort((a, b) => {
@@ -112,7 +112,7 @@ export default function Students() {
                   <TableCell>
                     {s.batchName ? <Badge variant="success">{s.batchName}</Badge> : <Badge variant="muted">None</Badge>}
                   </TableCell>
-                  <TableCell className="text-muted-foreground">{s.address.city}</TableCell>
+                  <TableCell className="text-muted-foreground">{s.address?.city}</TableCell>
                   <TableCell>
                     <div className="flex justify-end gap-1.5">
                       <Button size="sm" variant="ghost" onClick={() => setModal(s)}><Pencil />Edit</Button>

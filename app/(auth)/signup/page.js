@@ -33,7 +33,7 @@ export default function SignupPage() {
               <Input id="name" type="text" name="name" placeholder="Riyad Hasan" autoComplete="name" required minLength={2} />
             </Label>
             <Label htmlFor="email">Email
-              <Input id="email" type="email" name="email" placeholder="you@creativeit.com" autoComplete="email" required />
+              <Input id="email" type="email" name="email" placeholder="you@edutrack.com" autoComplete="email" required />
             </Label>
             <Label htmlFor="password">Password
               <Input id="password" type="password" name="password" placeholder="At least 8 characters" autoComplete="new-password" required minLength={8} />
